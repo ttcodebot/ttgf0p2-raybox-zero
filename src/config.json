@@ -46,6 +46,8 @@
   "MAX_FANOUT_CONSTRAINT": 20,
   "DESIGN_REPAIR_MAX_SLEW_PCT": 0,
   "DESIGN_REPAIR_MAX_CAP_PCT": 0,
+  "PL_MAX_DISPLACEMENT_X": 1000,
+  "PL_MAX_DISPLACEMENT_Y": 300,
   "RSZ_CORNERS": ["nom_tt_025C_3v30", "min_tt_025C_3v30", "max_tt_025C_3v30", "nom_ff_n40C_3v60", "min_ff_n40C_3v60", "max_ff_n40C_3v60"],
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
