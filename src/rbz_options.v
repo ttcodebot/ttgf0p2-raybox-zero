@@ -3,8 +3,8 @@
 // we want, and it's expect this file will be part of whatever project/target is hosting the
 // core raybox-zero code to specify conditional compilation.
 `define USE_MAP_OVERLAY
-`define USE_DEBUG_OVERLAY
-`define TRACE_STATE_DEBUG       // Trace state is represented visually per each line on-screen.
+//`define USE_DEBUG_OVERLAY
+//`define TRACE_STATE_DEBUG       // Trace state is represented visually per each line on-screen.
 `define USE_LEAK_FIXED          // If enabled, modify CMD_VINF to support an extra bit controlling whether LEAK is floating (default) or fixed.
 `define USE_POV_VIA_SPI_REGS    // If defined, POV access is via spi_registers.v, else it is via pov.v
 `define USE_MAP_RECT            // If defined, enable SPI registers for controlling a rectangular region of the map (CMD_MAPR)
