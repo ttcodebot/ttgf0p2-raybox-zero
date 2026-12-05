@@ -300,11 +300,18 @@ module wall_tracer #(
     // state==CalcTexU or CalcTexVInit:
                           visualWallDist;
 
-  assign mul_out_comb = mul_in_a * mul_in_b;
-  // Pipeline register on the multiplier output. Every state that samples mul_out
-  // holds mul_in_a/b stable for at least one cycle before it samples (TracePrepX and
-  // CalcTexU wait for the reciprocal; TracePrepY waits w>=1 cycles; TraceDone follows
-  // CalcTexVInit with the same inputs), so the sampled value is unchanged.
+  // Two pipeline stages around the shared multiplier: registered inputs and a
+  // registered product. A state that samples mul_out sees the mul_in_a/b values
+  // from 2 cycles earlier, so every reader holds the inputs stable for at least
+  // 2 cycles first: TracePrepX and CalcTexU wait for the reciprocal (>=5 cycles);
+  // TracePrepY lingers w>=2 cycles; TraceDone follows CalcTexVInit (w>=1, so
+  // >=2 cycles) with the same inputs.
+  reg `F mul_in_a_r, mul_in_b_r;
+  always @(posedge clk) begin
+    mul_in_a_r <= mul_in_a;
+    mul_in_b_r <= mul_in_b;
+  end
+  assign mul_out_comb = mul_in_a_r * mul_in_b_r;
   always @(posedge clk) mul_out <= mul_out_comb;
   //NOTE: Try making these unsigned, since I think we're always going to be using them for non-negative values.
 
@@ -481,9 +488,9 @@ module wall_tracer #(
           // Get the cell the player's currently in:
           mapX <= playerMapX;
           mapY <= playerMapY;
-          // Linger on the next step while mul_out settles. At least 1 wait state is
-          // needed for the registered mul_out, so waits==0 behaves as waits==1 here.
-          w <= (waits == 3'd0) ? 3'd1 : waits;
+          // Linger on the next step while mul_out settles. At least 2 wait states are
+          // needed for the 2-stage multiplier pipeline, so waits<2 behaves as waits==2 here.
+          w <= (waits < 3'd2) ? 3'd2 : waits;
           state <= TracePrepY;
         end
 
@@ -571,7 +578,9 @@ module wall_tracer #(
           rcp_start <= 0;
         end else if (rcp_done) begin
           size_full <= rcp_out;
-          w <= waits;
+          // CalcTexVInit+TraceDone must give the 2-stage multiplier pipeline >=2 cycles
+          // before o_texVinit is sampled, so waits==0 behaves as waits==1 here.
+          w <= (waits == 3'd0) ? 3'd1 : waits;
           state <= CalcTexVInit;
 `ifdef USE_DOORS
           if (is_door) begin
