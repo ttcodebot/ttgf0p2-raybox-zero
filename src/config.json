@@ -43,6 +43,10 @@
 
   "FALLBACK_SDC_FILE": "dir::raybox_zero.sdc",
 
+  "MAX_FANOUT_CONSTRAINT": 20,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 0,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 0,
+
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
