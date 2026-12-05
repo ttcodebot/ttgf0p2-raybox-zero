@@ -21,7 +21,7 @@ PROJECT_SOURCES = \
 	raybox-zero/src/rtl/spi_registers.v			\
 	raybox-zero/src/rtl/vga_mux.v				\
 	raybox-zero/src/rtl/vga_sync.v				\
-	raybox-zero/src/rtl/wall_tracer.v			\
+	wall_tracer.v								\
 	raybox-zero/src/rtl/rbzero.v				\
 	raybox-zero/src/rtl/top_raybox_zero_fsm.v	\
 	project.v

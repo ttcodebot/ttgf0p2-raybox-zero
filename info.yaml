@@ -28,7 +28,7 @@ project:
     - raybox-zero/src/rtl/map_rom.v
     - raybox-zero/src/rtl/lzc.v
     - raybox-zero/src/rtl/reciprocal.v
-    - raybox-zero/src/rtl/wall_tracer.v
+    - wall_tracer.v
     - raybox-zero/src/rtl/row_render.v
     - raybox-zero/src/rtl/vga_mux.v
     - raybox-zero/src/rtl/vga_sync.v
